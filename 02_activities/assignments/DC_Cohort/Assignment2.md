@@ -55,9 +55,21 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
-```
-Your answer...
-```
+Architecture Number 1: Overwrite (Slowly changing dimension type 1)
+Customer_ID will be unique and Customer_Addresss will have one row per customer. 
+When a customer changes locations, we update the existing row with the new address. 
+The history of the old address will be lost. 
+
+Columns could include: 
+Customer_ID (PK/FK), adress_1, address_2, city, province_state, postal_code, updated_at (is a timestamp that stores when the row was last edited)
+
+Architecture Number 2: Changes will be retained (Slowly changing dimension type 2)
+If we use Customer_Address_History we can have multiple rows for each customer, each row corresponding to a unique customer address 
+When a customer changes locations, we add a new row and the old one is no longer used
+History is retained, thus, we can report utilizing the current valid address at the time of the order 
+
+Columns could include: 
+Customer_ID (PK), Customer_Address_ID (FK), adress_1, address_2, city, province_state, postal_code, country, start_date, end_date (will be NA for current address), is_current (true or false, marks whether address is customer's current one)
 
 ***
 
@@ -189,7 +201,9 @@ Read: Boykis, V. (2019, October 16). _Neural nets are just people all the way do
 
 Consider, for example, concepts of labour, bias, LLM proliferation, moderating content, intersection of technology and society, ect. 
 
+The work by Boykis, V. (2019, October 16) discusses various key ethical issues including invisible labour and exploitation, bias in data and illusion of automation. 
+At first instance, the word artificial intelligence gives the idea that it is solely machine focused. What is left uncredited in this general thought is that despite AI being marketed as automated, it is contingent on large amounts of human labour that is underpaid. For example, ImageNet, a large dataset was formed through the efforts of numerous low-paid workers on platforms such as Amazon Mechanical Turk. For an unreasonably low income, these workers underwent repetitive cognitive tasks with their contributions left unrecognized, despite their efforts building the foundational ground for AI systems.  Thus, this raises the ethical question, is it fair to promote AI as automated when it relies on uncredited and underpaid human efforts? 
+Albeit inevitable, we are all aware that since humans label the data, their biases may undoubtedly get embedded into AI systems. This includes decisions about which categories are selected. Critically, it is the structure of datasets themselves which are dependent on subjectivity such as cultural and political choices. This issue raises the idea that bias is not unintentional, rather it is found within the datasets themselves, reinforcing discrimination, stereotypes and social inequities.  
+Next, there are a multitude of decisions that humans make in the formation of machine learning, including data creating, labelling, categorization, and validation. All of this contradicts the idea that AI is fully autonomous, thus, this can promote a public misunderstanding in terms of AI’s capabilities and even reinforce undue trust in systems that can succumb to errors and are largely human influenced. 
+Overall, this reading underscores that AI is a social system that relies on human efforts through their labour, their choices and their biases. Understanding this is important for everyone to look at AI beyond just as technical system. 
 
-```
-Your thoughts...
-```
